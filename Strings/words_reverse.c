@@ -1,51 +1,54 @@
-// input is :- balaji mantri from hyd
-// outpuut should be :- hyd from mantri balaji
 
-#include<stdio.h>
-#include<string.h>
+#include <stdio.h>
+#include <string.h>
 
-void main()
+int main(void)
 {
-    char str[100],reverse[100];
-    int i,word_start,word_end,len,index;
-    printf("enter the string in which words to be reversed:\n");
-    gets(str);
-    len=strlen(str);
-    i=0;
-    index=0;
-    word_start=len-1;
-    word_end=len-1;
+    char str[100], reverse[100];
+    int i, word_start, word_end, len, index;
 
-    while(word_start>0)
+    printf("Enter the string:\n");
+    fgets(str, sizeof(str), stdin);
+
+    len = strlen(str);
+
+    if(len > 0 && str[len-1] == '\n')
     {
-        if(str[word_start]==' ')
-        {
-         i=word_start+1;
-         while(i<word_end)
-         {
-            reverse[index]=str[i];
-            i++;
-            index++;
-         }
-         reverse[index++]='\0';
-         word_end=word_start-1;
-
-        }
-
-        else
-        {
-            word_start--;
-        }
-    }
-        for(i=0;i<=word_end;i++)
-        {
-            reverse[index]=str[i];
-            index++;
-        }
-       reverse[index]='\0';
-       printf("original string is %s\n",str);
-       printf("reversed is %s\n",reverse);
-
-
+        str[--len] = '\0';
     }
 
+    index = 0;
+    word_start = len - 1;
+    word_end = len - 1;
+
+    while(word_start >= 0)
+    {
+        if(str[word_start] == ' ')
+        {
+            i = word_start + 1;
+
+            while(i <= word_end)
+            {
+                reverse[index++] = str[i++];
+            }
+
+            reverse[index++] = ' ';
+            word_end = word_start - 1;
+        }
+
+        word_start--;
+    }
+
+    // Copy the first word
+    for(i = 0; i <= word_end; i++)
+    {
+        reverse[index++] = str[i];
+    }
+
+    reverse[index] = '\0';
+
+    printf("Original string: %s\n", str);
+    printf("Reversed string: %s\n", reverse);
+
+    return 0;
+}
