@@ -1,4 +1,4 @@
-//malloc will allocate the dynamic memory but not contagious and allocated mem contain garbage , it will return the void pointer
+//malloc will allocate the dynamic memory and contagious and allocated mem contain garbage value, it will return the void pointer
 //malloc(no of bytes of memory)
 
 #include<stdio.h>
